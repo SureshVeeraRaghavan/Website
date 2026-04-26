@@ -1,0 +1,80 @@
+{
+  "theme": "Light Theme (White and Green)",
+  "archetype": "Swiss & High-Contrast (Green Variant)",
+  "colors": {
+    "primary": "#047857",
+    "primary_hover": "#065F46",
+    "secondary": "#10B981",
+    "background": "#FFFFFF",
+    "surface": "#F8FAF9",
+    "surface_alt": "#F0FDF4",
+    "text_main": "#111827",
+    "text_muted": "#4B5563",
+    "border": "#E5E7EB",
+    "accent": "#059669"
+  },
+  "typography": {
+    "import_instruction": "Add Google Fonts 'Outfit' and 'DM Sans' to index.html or use standard sans-serif",
+    "h1": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900",
+    "h2": "text-3xl sm:text-4xl font-bold tracking-tight text-gray-900",
+    "h3": "text-xl sm:text-2xl font-semibold text-gray-900",
+    "body": "text-base leading-relaxed text-gray-600",
+    "label": "text-sm uppercase tracking-[0.2em] font-semibold text-[#047857]"
+  },
+  "spacing_and_layout": {
+    "section_padding": "py-24 sm:py-32",
+    "container": "max-w-7xl mx-auto px-6 lg:px-8",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+    "card_padding": "p-8",
+    "gap_large": "gap-12 lg:gap-16",
+    "gap_medium": "gap-8"
+  },
+  "components": {
+    "button_primary": "inline-flex items-center justify-center bg-[#047857] text-white px-8 py-4 text-base font-semibold rounded-none transition-all hover:bg-[#065F46] hover:-translate-y-1 shadow-[0_4px_14px_0_rgba(4,120,87,0.39)]",
+    "button_secondary": "inline-flex items-center justify-center bg-white text-[#047857] px-8 py-4 text-base font-semibold border border-[#047857]/20 rounded-none transition-all hover:bg-[#F0FDF4]",
+    "card": "bg-white border border-gray-100 p-8 rounded-none transition-all hover:shadow-xl hover:border-[#10B981]/30 hover:-translate-y-1",
+    "glass_header": "fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100",
+    "input": "w-full bg-[#F8FAF9] border border-gray-200 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#047857]/50 focus:border-[#047857] transition-all rounded-none"
+  },
+  "images": {
+    "hero": "https://images.unsplash.com/photo-1551135049-8a33b5883817?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwzfHxidXNpbmVzcyUyMG1lZXRpbmclMjBjb25zdWx0aW5nfGVufDB8fHx8MTc3NzE5MzMyNXww&ixlib=rb-4.1.0&q=85",
+    "about": "https://images.pexels.com/photos/36765718/pexels-photo-36765718.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "services_bg": "https://images.pexels.com/photos/34803966/pexels-photo-34803966.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "products": [
+      {
+        "category": "High-end Servers",
+        "url": "https://images.pexels.com/photos/17489152/pexels-photo-17489152.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "category": "Desktops & Laptops",
+        "url": "https://images.unsplash.com/photo-1593642633279-1796119d5482?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHw0fHxsYXB0b3AlMjBjb21wdXRlciUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzc3MTkzMzI1fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "CCTV & Biometric Devices",
+        "url": "https://images.pexels.com/photos/29866272/pexels-photo-29866272.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    ],
+    "contact_bg": "https://images.unsplash.com/photo-1762163516269-3c143e04175c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxzZXJ2ZXIlMjBoYXJkd2FyZXxlbnwwfHx8fDE3NzcxOTMzMzl8MA&ixlib=rb-4.1.0&q=85"
+  },
+  "motion": {
+    "hover_state": "transition-all duration-300 ease-in-out",
+    "entrance": "Use framer-motion. initial={{ opacity: 0, y: 20 }}, whileInView={{ opacity: 1, y: 0 }}, viewport={{ once: true }}",
+    "stagger": "Use framer-motion staggerChildren for grid items"
+  },
+  "instructions_to_main_agent": [
+    "Create a modern, responsive single-page React app (.js) for 'MannIT Innovations Private Limited'. Tagline: 'One stop IT Shop'.",
+    "Use Tailwind CSS EXCLUSIVELY for styling. Do NOT use shadcn or any external UI components.",
+    "Theme: White and Green (Primary #047857). Ensure text contrast is accessible.",
+    "Install and use 'lucide-react' for all icons. Install 'framer-motion' for animations.",
+    "All interactive elements and form inputs MUST have 'data-testid' attributes.",
+    "Navbar MUST be sticky with a glassmorphism effect (bg-white/80 backdrop-blur-xl). Implement smooth scroll links to sections.",
+    "Hero Section: Split layout or Image with a light gradient overlay. Strong headline + 'Get a Free Consultation' CTA.",
+    "About Section: Combine company overview with the 'about' image. Emphasize AI innovation.",
+    "Services Section: 9 distinct services (AI Consulting, AI Training, AI Services & Support, AI Boxes, High-end Servers, Desktops & Laptops, Computer Accessories, Printers, CCTV & Biometric). Use a CSS Grid with lucide icons.",
+    "Products Section: Highlight key products using the provided product image URLs in a clean gallery or alternating feature rows.",
+    "Why Choose Us: Differentiators with icons and generous padding.",
+    "Testimonials: 3 dummy testimonials using a clean grid.",
+    "Contact Section: Address 'Plot 6 Medavakkam main road Madipakkam Chennai -600091'. Include a form with frontend validation and custom Tailwind toast state on success.",
+    "Footer: Standard corporate footer with address and links."
+  ]
+}
