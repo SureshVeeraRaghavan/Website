@@ -1,0 +1,40 @@
+{
+  "summary": "Frontend-only testing of MannIT Innovations single-page React site. 57/58 functional checks pass. All sections render with correct test IDs (9 services, 3 products, 6 why-us items, 4 stats, 3 testimonials). All desktop nav links, hero CTAs, product CTAs, and nav-cta-consultation correctly smooth-scroll to their target sections (verified at scroll y=72, accounting for sticky 72px navbar offset). Contact form validation works perfectly: empty submit shows all 3 inline errors + error toast, invalid email shows ONLY email error, happy path clears form and shows success toast 'Thanks! We'll be in touch within one business day.'. Footer renders address 'Plot 6, Medavakkam Main Road, Madipakkam, Chennai – 600091', email, phone, and footer-link-* anchors. Mobile (390x844) navbar correctly shows nav-mobile-toggle, opening reveals nav-mobile-menu with all links and nav-mobile-cta. Tapping a mobile link DOES close the menu, BUT the smooth scroll to the target section does NOT execute (window.scrollY stays 0). No console errors observed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Navbar.jsx (mobile menu)",
+        "issue": "Tapping nav-mobile-link-{id} closes the mobile menu but does NOT scroll to the target section. window.scrollY remains 0 after the click. Likely root cause: scrollTo() computes target y from getBoundingClientRect() while the mobile menu (AnimatePresence) is still expanded, then setOpen(false) collapses the menu causing layout shift that cancels/invalidates the smooth scroll. Desktop nav links work fine because there is no menu collapse there.",
+        "selector": "[data-testid=\"nav-mobile-link-services\"] (and other nav-mobile-link-*, nav-mobile-cta likely affected too)",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Toast (error variant)",
+        "issues": ["Spec says error toast should have 'red border'. Current Toast root class is 'fixed bottom-6 right-6 z-[100]' on the wrapper; red styling likely on inner element. Verify error variant visually has a red border per spec — could not confirm via class string at root level. Functionally toast appears, message renders, behavior correct."]
+      }
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix mobile menu scroll bug in /app/frontend/src/components/Navbar.jsx scrollTo(): close menu first, then defer the window.scrollTo to a microtask/next frame OR compute target y after setOpen(false). Suggested fix: `setOpen(false); setTimeout(() => { const el = document.getElementById(id); if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 72; window.scrollTo({ top: y, behavior: 'smooth' }); } }, 250);` (250ms covers the AnimatePresence exit animation).",
+    "Verify error-variant Toast visually exposes a red border element with data-testid='toast-notification' or its child, per spec."
+  ],
+  "critical_code_review_comments": [
+    "Navbar.scrollTo: layout shift from mobile menu collapse cancels smooth scroll — must close menu first, then scroll on next tick.",
+    "Hero/Products/Footer CTAs all rely on document.getElementById + window.scrollTo — consistent and clean.",
+    "Contact.jsx validation logic is clean, frontend-only as per spec, with accurate inline error testIDs.",
+    "All sections expose required data-testid attributes; section IDs match spec (about, services, products, why-us, testimonials, contact)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend-only per request)", "frontend": "98% (57/58)"},
+  "test_credentials": "N/A — no auth in app",
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Use viewport 1920x1080 for desktop scroll-position tests (do NOT use 1920x4000 — content height becomes <= viewport so window.scrollTo does nothing, producing false negatives on every smooth-scroll assertion). For mobile, use 390x844. Smooth scroll across long distances needs ~2-3s wait. Failing test: mobile nav-mobile-link-* triggers menu close but no scroll — verify scrollY changes (not just menu visibility) when retesting. All desktop CTAs/nav-links/footer-links/product-CTAs/hero-CTAs already verified working.",
+  "rca of the issue": "RCA — Mobile menu link does not scroll: In Navbar.jsx scrollTo(id), the function calls window.scrollTo({behavior:'smooth'}) FIRST and then setOpen(false). The setOpen(false) triggers AnimatePresence to collapse the mobile menu drawer (height transitions from 'auto' to 0). This layout change causes the browser's smooth scroll engine to cancel/short-circuit the scroll because the document's scroll dimensions change mid-animation. Reproduction: 1) Resize viewport to 390x844, 2) Reload page, 3) Tap nav-mobile-toggle to open menu, 4) Tap nav-mobile-link-services, 5) Observe: menu closes but window.scrollY remains 0 (page does not scroll). Mitigation: close menu first, then defer scrollTo to next tick (e.g., setTimeout 200-300ms or requestAnimationFrame after exit animation completes)."
+}
